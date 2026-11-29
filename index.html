@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f19">
+    <title>CareerFlow | Job Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- AUTHENTICATION -->
+<section class="auth-screen" id="authScreen">
+    <div class="auth-panel">
+        <div class="auth-brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h1>CareerFlow</h1>
+                <p>Your career workspace</p>
+            </div>
+        </div>
+
+        <div id="loginPanel">
+            <h2>Welcome back</h2>
+            <p class="auth-subtitle">Sign in to continue managing your career journey.</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email address</label>
+                    <input type="email" id="loginEmail" autocomplete="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter your password">
+                </div>
+                <p class="auth-message" id="loginMessage" role="alert"></p>
+                <button class="primary-button auth-submit" type="submit">Sign In</button>
+            </form>
+            <p class="auth-switch">New to CareerFlow? <button class="text-button" type="button" id="showRegisterBtn">Create an account</button></p>
+        </div>
+
+        <div id="registerPanel" hidden>
+            <h2>Create your account</h2>
+            <p class="auth-subtitle">Start organizing your job applications today.</p>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full name</label>
+                    <input type="text" id="registerName" autocomplete="name" required maxlength="100" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email address</label>
+                    <input type="email" id="registerEmail" autocomplete="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input type="password" id="confirmPassword" autocomplete="new-password" required minlength="8" placeholder="Enter password again">
+                </div>
+                <p class="auth-message" id="registerMessage" role="alert"></p>
+                <button class="primary-button auth-submit" type="submit">Create Account</button>
+            </form>
+            <p class="auth-switch">Already have an account? <button class="text-button" type="button" id="showLoginBtn">Sign in</button></p>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div class="app" id="appShell" hidden>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div><h2>CareerFlow</h2><p>Career Workspace</p></div>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+            <button class="nav-item" data-page="applications"><span>▤</span> Applications</button>
+            <button class="nav-item" data-page="interviews"><span>◷</span> Interviews</button>
+            <button class="nav-item" data-page="resume"><span>✧</span> Resume Analyzer</button>
+        </nav>
+
+        <p class="nav-label">PREFERENCES</p>
+        <nav class="navigation">
+            <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-profile" id="userProfile">
+                <div class="avatar" id="profileAvatar">U</div>
+                <div class="user-profile-copy">
+                    <strong id="sidebarName">User</strong>
+                    <small id="sidebarRole">CareerFlow Member</small>
+                </div>
+            </div>
+            <button class="logout-button" id="logoutBtn">↪ Sign out</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Track your career progress.</p>
+            </div>
+            <button class="primary-button" id="addApplicationBtn">+ Add Application</button>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+            <div class="welcome-card">
+                <div>
+                    <span class="welcome-tag">YOUR CAREER JOURNEY</span>
+                    <h2>Stay organized.<br>Get hired.</h2>
+                    <p>Every application brings you one step closer to your goal.</p>
+                </div>
+                <div class="welcome-graphic">↗</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><p>Total Applications</p><h2 id="totalApplications">0</h2><span>Jobs you've applied to</span></div>
+                <div class="stat-card"><p>Interviews</p><h2 id="totalInterviews">0</h2><span>Interview opportunities</span></div>
+                <div class="stat-card"><p>Offers</p><h2 id="totalOffers">0</h2><span>Offers received</span></div>
+                <div class="stat-card"><p>Response Rate</p><h2 id="responseRate">0%</h2><span>Companies responding</span></div>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Recent Applications</h2><p>Your latest job application activity</p></div>
+                <button class="text-button" data-goto="applications">View all →</button>
+            </div>
+            <div id="dashboardApplications" class="application-list"></div>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section class="page" id="page-applications">
+            <div class="section-heading">
+                <div><h2>All Applications</h2><p>Manage and monitor your job applications.</p></div>
+            </div>
+            <div class="filter-bar">
+                <input type="text" id="searchInput" placeholder="Search company or role...">
+                <select id="statusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Selected">Selected</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+            <div id="applicationsList" class="application-list"></div>
+        </section>
+
+        <!-- INTERVIEWS -->
+        <section class="page" id="page-interviews">
+            <div class="section-heading">
+                <div><h2>Interview Tracker</h2><p>Companies where your application has reached the interview stage.</p></div>
+            </div>
+            <div class="interview-info">
+                <div class="interview-icon">◷</div>
+                <div><h3>Interview Preparation</h3><p>Keep track of your interview opportunities and prepare for your next round.</p></div>
+            </div>
+            <div id="interviewsList" class="application-list"></div>
+        </section>
+
+        <!-- RESUME ANALYZER -->
+        <section class="page" id="page-resume">
+            <div class="resume-header">
+                <div>
+                    <span class="welcome-tag">CAREER DEVELOPMENT</span>
+                    <h2>Resume Analyzer</h2>
+                    <p>Compare your resume with a job description, identify skill gaps, and discover areas for improvement.</p>
+                </div>
+                <div class="resume-header-icon">✧</div>
+            </div>
+
+            <div class="resume-layout">
+                <div class="settings-card resume-upload-card">
+                    <div class="resume-section-title">
+                        <h3>Analyze your resume</h3>
+                        <p>Upload a PDF and paste the job description.</p>
+                    </div>
+
+                    <form id="resumeForm">
+                        <div class="form-group">
+                            <label for="resumeFile">Resume (PDF, maximum 5 MB)</label>
+                            <input type="file" id="resumeFile" accept=".pdf,application/pdf" required>
+                            <small class="field-hint">Use a text-based PDF with selectable text.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobDescription">Job Description</label>
+                            <textarea id="jobDescription" rows="9" maxlength="20000" required placeholder="Paste the complete job description here..."></textarea>
+                            <small class="field-hint" id="jobDescriptionCount">0 / 20000 characters</small>
+                        </div>
+
+                        <p id="resumeMessage" class="resume-message" role="alert"></p>
+                        <button type="submit" class="primary-button" id="analyzeResumeBtn">✧ Analyze Resume</button>
+                    </form>
+                </div>
+
+                <div class="resume-tips-card">
+                    <h3>How it works</h3>
+                    <div class="resume-tip">
+                        <span>01</span>
+                        <div><strong>Upload your resume</strong><p>Choose your PDF resume.</p></div>
+                    </div>
+                    <div class="resume-tip">
+                        <span>02</span>
+                        <div><strong>Add a job description</strong><p>Provide the role requirements.</p></div>
+                    </div>
+                    <div class="resume-tip">
+                        <span>03</span>
+                        <div><strong>Review your results</strong><p>Explore matched skills, missing skills, and suggestions.</p></div>
+                    </div>
+                    <div class="resume-disclaimer">
+                        The match percentage measures detected skill overlap. It is not a complete ATS score or a hiring prediction.
+                    </div>
+                </div>
+            </div>
+
+            <div id="resumeResults" class="resume-results" aria-live="polite"></div>
+
+            <div class="section-heading resume-history-heading">
+                <div>
+                    <h2>Analysis History</h2>
+                    <p>Your previously saved resume analyses.</p>
+                </div>
+                <button type="button" class="secondary-button" id="refreshResumeHistoryBtn">↻ Refresh</button>
+            </div>
+            <div id="resumeHistory" class="resume-history-list">
+                <div class="empty-state"><h3>Loading history...</h3><p>Your saved analyses will appear here.</p></div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="page-settings">
+            <div class="section-heading">
+                <div><h2>Settings</h2><p>Manage your CareerFlow workspace.</p></div>
+            </div>
+
+            <div class="settings-card">
+                <h3>Account Profile</h3>
+                <div class="profile-edit-form">
+                    <div class="form-group"><label for="profileName">Account name</label><input type="text" id="profileName" readonly></div>
+                    <div class="form-group"><label for="accountEmail">Email address</label><input type="email" id="accountEmail" readonly></div>
+                    <div class="form-group"><label for="profileRole">Job Title</label><input type="text" id="profileRole" placeholder="e.g. Data Science Student"></div>
+                    <div class="form-group"><label for="workspaceName">Workspace Name</label><input type="text" id="workspaceName" placeholder="Enter workspace name"></div>
+                    <button class="primary-button" id="saveProfileBtn">Save Preferences</button>
+                    <p id="profileMessage" class="profile-message" role="status"></p>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h3>Data Management</h3>
+                <p class="settings-description">Your applications are stored in the CareerFlow database and are associated with your account.</p>
+                <button class="danger-button" id="clearDataBtn">Clear All My Applications</button>
+            </div>
+
+            <div class="settings-card">
+                <h3>Account Security</h3>
+                <p class="settings-description">Sign out to end this session on this browser. Your saved applications remain in your account.</p>
+                <button class="secondary-button" id="settingsLogoutBtn">Sign Out</button>
+            </div>
+
+            <div class="settings-card">
+                <h3>About</h3>
+                <p class="settings-description">CareerFlow is a job application tracking system designed to help job seekers organize applications, monitor progress, and prepare for career opportunities.</p>
+                <span class="version">Version 3.0.0</span>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- ADD APPLICATION MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <div><h2>Add Application</h2><p>Enter the details of your job application.</p></div>
+            <button class="close-button" id="closeModalBtn" type="button">×</button>
+        </div>
+        <form id="applicationForm">
+            <div class="form-group"><label for="company">Company Name *</label><input type="text" id="company" required placeholder="e.g. Google"></div>
+            <div class="form-group"><label for="role">Job Role *</label><input type="text" id="role" required placeholder="e.g. Data Analyst"></div>
+            <div class="form-group"><label for="location">Location</label><input type="text" id="location" placeholder="e.g. Mumbai, India"></div>
+            <div class="form-group"><label for="jobLink">Job Link</label><input type="url" id="jobLink" placeholder="https://..."></div>
+            <div class="form-group"><label for="applicationDate">Application Date *</label><input type="date" id="applicationDate" required></div>
+            <div class="form-group">
+                <label for="applicationStatus">Status</label>
+                <select id="applicationStatus">
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Selected">Selected</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+            <div class="form-group"><label for="notes">Notes</label><textarea id="notes" rows="3" placeholder="Additional information..."></textarea></div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" id="cancelBtn">Cancel</button>
+                <button type="submit" class="primary-button">Save Application</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
