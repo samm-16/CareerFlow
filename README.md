@@ -209,3 +209,14 @@ Third-Year Computer Science Student
 ## 📜 License
 
 This project is licensed under the MIT License. See the LICENSE file for details.
+
+## 📸 Screenshots
+
+### Dashboard
+![CareerFlow Dashboard](screenshots/dashboard.png)
+
+### Resume Analyzer
+![CareerFlow Resume Analyzer](screenshots/resume-analyzer.png)
+![CareerFlow Resume Analyzer](screenshots/resume-analyzer1.png)
+![CareerFlow Resume Analyzer](screenshots/resume-analyzer2.png)
+
