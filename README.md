@@ -1,114 +1,211 @@
-# CareerFlow — Job Application Tracker
+# CareerFlow — Job Application Tracker & Resume Analyzer
 
-CareerFlow is a full-stack web application designed to help job seekers organize job applications, monitor interview progress, and analyze how well their resumes match job descriptions.
+<p align="center">
+  <strong>Your Career. Your Journey. Your Next Opportunity.</strong>
+</p>
 
-## Features
+CareerFlow is a full-stack web application designed to help job seekers organize their job applications, track interview progress, and analyze their resumes against job descriptions.
 
-- **Dashboard:** View application statistics, interviews, offers, and response rate.
-- **Application Management:** Add, view, update, search, and delete job applications.
-- **Resume Analyzer:** Upload a PDF resume and compare its skills against a job description.
-- **Analysis History:** View previously saved resume analyses.
-- **Authentication:** Register, sign in, and securely access user-specific data.
-- **Settings:** Manage profile information.
+It provides a centralized career workspace with secure user authentication, application management, and resume skill-match analysis.
 
-## Technology Stack
+## 🌐 Live Demo
+
+- **Website:** https://careerflowresume.netlify.app
+- **Backend API:** https://careerflow-w6p7.onrender.com
+- **API Health:** https://careerflow-w6p7.onrender.com/health
+- **GitHub Repository:** https://github.com/samm-16/CareerFlow
+
+## ✨ Features
+
+### 📊 Dashboard
+- Track total job applications.
+- Monitor interviews and offers.
+- View application response rate.
+- Access recent applications.
+
+### 💼 Job Application Tracker
+- Create, view, update, and delete job applications.
+- Track company, job role, location, application date, and status.
+- Search and filter applications.
+- Manage application progress.
+
+### 📄 Resume Analyzer
+- Upload PDF resumes.
+- Compare resume skills against a job description.
+- Calculate a skill-match percentage.
+- Identify matched and missing skills.
+- Receive skill improvement suggestions.
+
+### 📚 Analysis History
+- Save completed resume analyses.
+- View previous analysis results.
+- Retrieve analysis history after signing in.
+
+### 🔐 Authentication & Settings
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using Argon2.
+- User-specific application and resume history.
+- Profile and workspace preferences.
+- Secure sign-out and session management.
+
+## 🛠️ Tech Stack
 
 | Layer | Technologies |
 |---|---|
-| Frontend | HTML, CSS, JavaScript |
+| Frontend | HTML5, CSS3, JavaScript |
 | Backend | Python, FastAPI |
 | Database | MongoDB Atlas |
 | Authentication | JWT, Argon2 |
 | PDF Processing | PyMuPDF |
+| API Documentation | Swagger UI |
+| Frontend Hosting | Netlify |
+| Backend Hosting | Render |
+| Database Hosting | MongoDB Atlas |
+| Version Control | Git, GitHub |
 
-## Resume Matching
+## 🏗️ System Architecture
 
-CareerFlow extracts skills from the uploaded PDF resume and the supplied job description. It calculates a skill-overlap match percentage and identifies matched skills, missing skills, and improvement suggestions.
+```text
+                 User / Browser
+                       |
+                       v
+             Netlify Frontend
+          HTML + CSS + JavaScript
+                       |
+                REST API Requests
+                       |
+                       v
+               Render Backend
+              Python + FastAPI
+                       |
+           Authentication & Logic
+                       |
+                       v
+              MongoDB Atlas
+       Users, Applications, Resume
+             Analysis History
+```
 
-**Note:** The match percentage is a basic skill-overlap indicator, not a complete ATS score or a prediction of hiring outcomes.
-
-## Project Structure
+## 📂 Project Structure
 
 ```text
 CareerFlow/
 │
-├── backend/
-│   ├── main.py
-│   └── .env
-│
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── README.md
+├── LICENSE
+│
+└── backend/
+    ├── main.py
+    ├── requirements.txt
+    └── .env.example
 ```
 
-## Running the Project Locally
+## 🚀 Local Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/samm-16/CareerFlow.git
 cd CareerFlow
 ```
 
-### 2. Set up the Python environment
+### 2. Set up the backend
 
 ```bash
+cd backend
 python -m venv venv
 ```
 
-Activate it on Windows:
+Activate the virtual environment on Windows:
 
 ```powershell
-venv\Scripts\Activate.ps1
+..\venv\Scripts\Activate.ps1
 ```
 
-Install the backend dependencies:
+Install dependencies:
 
 ```bash
-pip install fastapi uvicorn pymongo python-dotenv "pwdlib[argon2]" PyJWT python-multipart email-validator pymupdf
+pip install -r requirements.txt
 ```
 
 ### 3. Configure environment variables
 
-Create a `.env` file inside the `backend` directory and configure the MongoDB connection and authentication secrets required by the backend.
+Create a `.env` file inside the backend folder.
 
-Never commit `.env` or expose database credentials and secret keys.
+```env
+MONGODB_URI=your_mongodb_connection_string
+DATABASE_NAME=CareerFlow
+JWT_SECRET_KEY=your_secure_secret_key
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+```
 
-### 4. Start the backend
+Replace the placeholder values with your own credentials. Never commit the `.env` file to GitHub.
+
+### 4. Run the backend
 
 ```bash
-cd backend
 python -m uvicorn main:app --reload
 ```
 
-Backend: `http://127.0.0.1:8000`
+Backend URL:
 
-API documentation: `http://127.0.0.1:8000/docs`
+```text
+http://127.0.0.1:8000
+```
 
-### 5. Start the frontend
+Swagger API documentation:
 
-Open another terminal:
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 5. Run the frontend
+
+Open a separate terminal in the project root:
 
 ```bash
-cd CareerFlow
 python -m http.server 5500
 ```
 
-Frontend: `http://127.0.0.1:5500`
+Open:
 
-## Project Goals
+```text
+http://127.0.0.1:5500
+```
 
-CareerFlow was developed as a practical full-stack project to explore frontend development, REST API integration, database operations, authentication, and basic resume skill analysis.
+Ensure the frontend API URL points to your local backend when running locally.
 
-## Future Improvements
+## 📈 Resume Analyzer Methodology
 
-- Advanced NLP-based resume analysis
-- More detailed application analytics
-- Interview reminders and calendar integration
-- Resume improvement recommendations
-- Deployment with a production-ready configuration
+CareerFlow uses a skill-overlap approach to compare a resume with a job description.
 
----
+The match percentage represents the overlap between detected resume skills and job description skills.
 
-**CareerFlow — Organize your applications. Track your progress. Build your career.**
+It is a baseline skill-matching tool and does not represent a complete assessment of a candidate's suitability for a job.
+
+## 🔮 Future Enhancements
+
+- Advanced resume parsing and NLP-based skill extraction.
+- Interview preparation resources.
+- Job recommendation functionality.
+- Email notifications and reminders.
+- Data visualization and career analytics.
+- Improved resume scoring methodology.
+
+## 👩‍💻 Developer
+
+**Samruddhi Shirke**
+
+Third-Year Computer Science Student
+
+- GitHub: https://github.com/samm-16
+- LinkedIn: https://www.linkedin.com/in/samruddhi-shirke-942a863a0/
+
+## 📜 License
+
+This project is licensed under the MIT License. See the LICENSE file for details.
